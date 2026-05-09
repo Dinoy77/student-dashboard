@@ -22,23 +22,29 @@ export default function LoginPage() {
   const inputBg = dark ? "#0f172a" : "#f8fafc";
 
   return (
-    <div style={{ minHeight: "100vh", display: "flex", alignItems: "center", justifyContent: "center", background: bg, fontFamily: "'Segoe UI', sans-serif", transition: "background 0.3s" }}>
+    <div style={{ minHeight: "100vh", display: "flex", alignItems: "center", justifyContent: "center", background: bg, fontFamily: "'Segoe UI', sans-serif", transition: "background 0.3s", padding: "20px 16px" }}>
+      <style>{`
+        .login-card { width: 100%; max-width: 420px; }
+        .demo-row { display: flex; gap: 8px; margin-bottom: 24px; }
+        .demo-row button { flex: 1; }
+      `}</style>
+
       <button onClick={toggle} style={{
-        position: "fixed", top: 20, right: 20, padding: "8px 16px", borderRadius: 20,
+        position: "fixed", top: 16, right: 16, padding: "8px 16px", borderRadius: 20,
         border: "none", cursor: "pointer", fontWeight: 600, fontSize: 13,
-        background: dark ? "#334155" : "#fff", color: dark ? "#e2e8f0" : "#334155", boxShadow: "0 2px 8px rgba(0,0,0,0.15)"
+        background: dark ? "#334155" : "#fff", color: dark ? "#e2e8f0" : "#334155", boxShadow: "0 2px 8px rgba(0,0,0,0.15)", zIndex: 10
       }}>{dark ? "☀️ Light" : "🌙 Dark"}</button>
 
-      <div style={{ background: cardBg, borderRadius: 20, padding: "48px 40px", width: "100%", maxWidth: 420, boxShadow: "0 25px 60px rgba(0,0,0,0.12)", border: `1px solid ${border}` }}>
+      <div className="login-card" style={{ background: cardBg, borderRadius: 20, padding: "40px 28px", boxShadow: "0 25px 60px rgba(0,0,0,0.12)", border: `1px solid ${border}` }}>
         <div style={{ textAlign: "center", marginBottom: 32 }}>
           <div style={{ width: 60, height: 60, borderRadius: 16, background: "linear-gradient(135deg,#6366f1,#8b5cf6)", display: "inline-flex", alignItems: "center", justifyContent: "center", fontSize: 28, marginBottom: 12, boxShadow: "0 8px 20px rgba(99,102,241,0.4)" }}>🎓</div>
-          <h1 style={{ margin: 0, fontSize: 26, fontWeight: 800, color: textColor }}>Lakshya Academy</h1>
+          <h1 style={{ margin: 0, fontSize: 24, fontWeight: 800, color: textColor }}>Lakshya Academy</h1>
           <p style={{ margin: "6px 0 0", color: subColor, fontSize: 14 }}>Student Management Portal</p>
         </div>
 
-        <div style={{ display: "flex", gap: 8, marginBottom: 24 }}>
-          <button onClick={() => fillDemo("student")} style={{ flex: 1, padding: "8px 0", borderRadius: 8, border: "1.5px solid #6366f1", background: "transparent", color: "#6366f1", cursor: "pointer", fontWeight: 600, fontSize: 12 }}>Demo: Student</button>
-          <button onClick={() => fillDemo("faculty")} style={{ flex: 1, padding: "8px 0", borderRadius: 8, border: "1.5px solid #10b981", background: "transparent", color: "#10b981", cursor: "pointer", fontWeight: 600, fontSize: 12 }}>Demo: Faculty</button>
+        <div className="demo-row">
+          <button onClick={() => fillDemo("student")} style={{ padding: "8px 0", borderRadius: 8, border: "1.5px solid #6366f1", background: "transparent", color: "#6366f1", cursor: "pointer", fontWeight: 600, fontSize: 12 }}>Demo: Student</button>
+          <button onClick={() => fillDemo("faculty")} style={{ padding: "8px 0", borderRadius: 8, border: "1.5px solid #10b981", background: "transparent", color: "#10b981", cursor: "pointer", fontWeight: 600, fontSize: 12 }}>Demo: Faculty</button>
         </div>
 
         <form onSubmit={handleSubmit}>
